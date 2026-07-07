@@ -124,6 +124,16 @@ export interface AuthContext {
 
 // ==================== Configuration ====================
 
+export type PluginProfile =
+  | 'minimal'       // filesystem, terminal
+  | 'developer'     // + github, docker, postgresql, playwright, code-generators
+  | 'devops'        // + cloud-platform, devsecops, quality-deploy, production-ops
+  | 'enterprise'    // + enterprise, marketplace, enterprise-testing, platform, autonomous
+  | 'merepath'      // all MerePath domain plugins + enterprise
+  | 'security'      // devsecops, doctor, platform
+  | 'testing'       // enterprise-testing, playwright, quality-deploy
+  | 'all';          // every plugin (default)
+
 export interface MCPConfig {
   port: number;
   transport: 'stdio' | 'http';
@@ -133,6 +143,10 @@ export interface MCPConfig {
   workspacePath: string;
   maxPlugins: number;
   env: string;
+  /** Explicit plugin allow-list. Overrides profile. */
+  enabledPlugins?: string[];
+  /** Named profile — preset group of plugins. Default: 'all' */
+  profile?: PluginProfile;
 }
 
 // ==================== Logging ====================
