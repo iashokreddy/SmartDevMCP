@@ -1,0 +1,21 @@
+{
+  "name": "@smartdev/sdk",
+  "version": "5.0.0",
+  "description": "SmartDev MCP TypeScript SDK — Integrate SmartDev Enterprise Platform into your applications",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "smartdev": "../cli/smartdev.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "keywords": ["smartdev", "mcp", "sdk", "ai", "engineering"],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0"
+  }
+}

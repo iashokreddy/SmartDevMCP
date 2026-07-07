@@ -1,0 +1,21 @@
+export { helloPlugin } from './hello-plugin';
+export { filesystemPlugin } from './filesystem-plugin';
+export { terminalPlugin } from './terminal-plugin';
+export { githubPlugin } from './github-plugin';
+export { dockerPlugin } from './docker-plugin';
+export { postgresqlPlugin } from './postgresql-plugin';
+export { playwrightPlugin } from './playwright-plugin';
+export { projectAnalysisPlugin } from './project-analysis-plugin';
+export { codeGeneratorPlugin } from './code-generator-plugin';
+export { qualityDeployPlugin } from './quality-deploy-plugin';
+export { merepathBusinessPlugin } from './merepath-business-plugin';
+export { platformPlugin } from './platform-plugin';
+export { autonomousPlugin } from './autonomous-plugin';
+export { doctorPlugin } from './doctor-plugin';
+export { productionOpsPlugin } from './production-ops-plugin';
+// Enterprise Platform v5.0
+export { enterprisePlugin } from './enterprise-plugin';
+export { marketplacePlugin } from './marketplace-plugin';
+export { cloudPlatformPlugin } from './cloud-platform-plugin';
+export { devSecOpsPlugin } from './devsecops-plugin';
+export { enterpriseTestingPlugin } from './enterprise-testing-plugin';

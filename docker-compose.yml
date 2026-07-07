@@ -1,0 +1,15 @@
+services:
+  merepath-mcp:
+    build: .
+    container_name: merepath-dev-mcp
+    ports:
+      - "3100:3100"
+    environment:
+      - MCP_TRANSPORT=http
+      - MCP_PORT=3100
+      - MCP_LOG_LEVEL=info
+      - MCP_AUTH_ENABLED=false
+      - MCP_WORKSPACE_PATH=/workspace
+    volumes:
+      - ../merePath:/workspace:ro
+    restart: unless-stopped
