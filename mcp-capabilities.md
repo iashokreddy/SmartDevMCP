@@ -9,12 +9,13 @@
 
 1. [What It Is](#what-it-is)
 2. [How to Start & Connect](#how-to-start--connect)
-3. [Access & Permissions Required](#access--permissions-required)
-4. [Plugin Capabilities — All 174 Tools](#plugin-capabilities)
-5. [Prompts (9 total)](#prompts)
-6. [Resources (3 total)](#resources)
-7. [Configuration Reference](#configuration-reference)
-8. [Quick Reference](#quick-reference--most-used-tools)
+3. [Selective Plugin Loading](#selective-plugin-loading) ← **Choose your capabilities**
+4. [Access & Permissions Required](#access--permissions-required)
+5. [Plugin Capabilities — All 174 Tools](#plugin-capabilities)
+6. [Prompts (9 total)](#prompts)
+7. [Resources (3 total)](#resources)
+8. [Configuration Reference](#configuration-reference)
+9. [Quick Reference](#quick-reference--most-used-tools)
 
 ---
 
@@ -24,9 +25,12 @@ SmartDev MCP is an **Enterprise AI Software Engineering Platform** built on the 
 
 Built for the MerePath ride-hailing platform but fully reusable — future projects need only configuration.
 
+See [docs/HOW_IT_WAS_BUILT.md](docs/HOW_IT_WAS_BUILT.md) for full development history, technology decisions, and architecture deep-dive.
+
 ---
 
 ## How to Start & Connect
+
 
 ### Start the server
 
@@ -74,6 +78,88 @@ npm run start:stdio      # STDIO mode (for IDE/editor)
 | `/info` | GET | Plugin/tool counts |
 | `/sse` | GET | SSE stream (MCP protocol) |
 | `/message` | POST | Send MCP JSON-RPC messages |
+
+---
+
+## Selective Plugin Loading
+
+You don't have to load all 174 tools. Choose exactly what the AI can access.
+
+### Built-in Profiles
+
+| Profile | Plugins | ~Tools | Best For |
+|---------|---------|--------|---------|
+| `minimal` | 3 | ~15 | Read-only pair programming, low overhead |
+| `developer` | 11 | ~75 | Day-to-day feature development |
+| `devops` | 11 | ~80 | CI/CD, deployment, cloud operations |
+| `security` | 4 | ~25 | Security audit, OWASP review only |
+| `testing` | 6 | ~40 | QA sessions, accessibility review |
+| `enterprise` | 19 | ~168 | Full platform minus domain tools |
+| `merepath` | 18 | ~160 | MerePath full-stack development |
+| `all` | 20 | 174 | Everything — **default** |
+
+### How to Set a Profile
+
+**CLI flag:**
+```bash
+node dist/index.js --transport http --profile developer
+node dist/index.js --transport stdio --profile security
+```
+
+**Environment variable:**
+```bash
+MCP_PROFILE=devops npm run start:http
+```
+
+**Config file** (`.smartdev/plugins.json` in your workspace):
+```json
+{ "profile": "developer" }
+```
+
+### Explicit Plugin List
+
+Load only specific plugins by name:
+```bash
+# CLI
+node dist/index.js --plugins filesystem,terminal,github,devsecops
+
+# .env
+MCP_PLUGINS=filesystem,terminal,github,devsecops
+
+# .smartdev/plugins.json
+{ "enabledPlugins": ["filesystem", "terminal", "github", "devsecops"] }
+```
+
+### Available Plugin Names
+
+| Plugin Name | Description |
+|-------------|-------------|
+| `smartdev-platform` | Workspace, AI memory, observability, secrets |
+| `autonomous-agent` | Task planning, quality gates, code analysis |
+| `smartdev-doctor` | Health checks, project certification |
+| `smartdev-production-ops` | Deployment, incidents, release management |
+| `smartdev-enterprise` | Multi-project, roadmap, BI, team, ADRs |
+| `plugin-marketplace` | Browse and install plugins |
+| `cloud-platform` | AWS/Azure/GCP/K8s IaC generation |
+| `devsecops` | CVE scan, OWASP, secrets, compliance |
+| `enterprise-testing` | Test coordination and quality reports |
+| `hello` | Example/test plugin |
+| `filesystem` | Read/write/search files |
+| `terminal` | npm, git, docker commands |
+| `github` | Clone, commit, push, PR |
+| `docker` | Build, compose, logs |
+| `postgresql` | Query, schema, Prisma |
+| `playwright` | E2E tests, screenshots |
+| `project-analysis` | Architecture detection |
+| `code-generators` | Screens, components, APIs |
+| `quality-deploy` | Lint, typecheck, bundle |
+| `merepath-business` | Ride, fare, UPI domain tools |
+
+### Priority Order
+
+```
+CLI --plugins  >  CLI --profile  >  MCP_PLUGINS env  >  MCP_PROFILE env  >  .smartdev/plugins.json  >  all (default)
+```
 
 ---
 
